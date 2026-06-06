@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>NDT Quality Request Form</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom mb-4 py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/dashboard">
+            <i class="bi bi-shield-shaded me-2 fs-4 text-info"></i>
+            <span>NDT WORKFLOW PANEL</span>
+        </a>
+        <a href="/dashboard" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard</a>
+    </div>
+</nav>
+
+<div class="container fade-in-up">
+    <div class="glass-panel">
+        <h3 class="title-gradient mb-3"><i class="bi bi-file-earmark-diff-fill text-info me-2"></i> Quality Inspection Request Form</h3>
+        <p class="text-secondary small mb-4">Complete structural metadata capture below. Fields marked with (*) are required.</p>
+
+        <form th:action="@{/request/save}" method="post" th:object="${request}" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}" />
+
+            <!-- A. Core Identifiers -->
+            <h5 class="text-info border-bottom border-secondary pb-2 mb-3"><i class="bi bi-tag-fill me-1"></i> Primary Identifiers</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="projectName">Project Reference Name *</label>
+                    <input type="text" id="projectName" th:field="*{projectName}" class="form-control" placeholder="e.g. SLV-LAUNCH-VEHICLE" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="componentName">Component Name *</label>
+                    <select id="componentName" th:field="*{componentName}" class="form-select" required>
+                        <option value="">Select Primary Component...</option>
+                        <option th:each="comp : ${components}" th:value="${comp.value}" th:text="${comp.value}"></option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="ndtMethod">NDT Method Selected *</label>
+                    <select id="ndtMethod" th:field="*{ndtMethod}" class="form-select" required>
+                        <option value="">Select Method...</option>
+                        <option value="Ultrasonic Pitch-Catch">Ultrasonic Pitch-Catch (UT)</option>
+                        <option value="X-Ray Radiography">X-Ray Radiography (RT)</option>
+                        <option value="Eddy Current Scan">Eddy Current Scan (ET)</option>
+                        <option value="Shearography Evaluation">Shearography Evaluation</option>
+                        <option value="Acoustic Emission">Acoustic Emission (AE)</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="itemNameSelect">Item Specification details *</label>
+                    <select id="itemNameSelect" th:field="*{specificItemDetails}" class="form-select" required>
+                        <option value="">Select Item Name...</option>
+                        <!-- Loaded dynamically based on Component selected -->
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="inspectionStageSelect">Stage of Inspection *</label>
+                    <select id="inspectionStageSelect" th:field="*{stageOfInspection}" class="form-select" required>
+                        <option value="">Select Inspection Stage...</option>
+                        <!-- Loaded dynamically based on Component selected -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- B. Tracking & Details -->
+            <h5 class="text-info border-bottom border-secondary pb-2 mb-3"><i class="bi bi-search me-1"></i> Technical Logistics & Safety</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="testObjective">Test Objective Description *</label>
+                    <textarea id="testObjective" th:field="*{testObjective}" class="form-control" rows="2" placeholder="Describe inspection goal details..." required></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label for="safetyHandlingInstructions">Safety & Handling Instructions *</label>
+                    <textarea id="safetyHandlingInstructions" th:field="*{safetyHandlingInstructions}" class="form-control" rows="2" placeholder="e.g. Pressure limits, ESD sensitivity warnings..." required></textarea>
+                </div>
+                <div class="col-md-3">
+                    <label for="deviceIdentificationNumber">Component ID Number *</label>
+                    <input type="text" id="deviceIdentificationNumber" th:field="*{deviceIdentificationNumber}" class="form-control" placeholder="ID Number" required />
+                </div>
+                <div class="col-md-3">
+                    <label for="batchNumber">Batch Serial Number</label>
+                    <input type="text" id="batchNumber" th:field="*{batchNumber}" class="form-control" placeholder="Batch No" />
+                </div>
+                <div class="col-md-3">
+                    <label for="drawingSketchRefNumber">Drawing Reference Number *</label>
+                    <input type="text" id="drawingSketchRefNumber" th:field="*{drawingSketchRefNumber}" class="form-control" placeholder="DRG-XXXX" required />
+                </div>
+                <div class="col-md-3">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" th:field="*{quantity}" class="form-control" min="1" />
+                </div>
+                <div class="col-md-4">
+                    <label for="locationInterfaceToTest">Location/Interface to test</label>
+                    <input type="text" id="locationInterfaceToTest" th:field="*{locationInterfaceToTest}" class="form-control" placeholder="e.g. Section C weld lines" />
+                </div>
+                <div class="col-md-4">
+                    <label for="endUseEnvironment">End Use Environment *</label>
+                    <input type="text" id="endUseEnvironment" th:field="*{endUseEnvironment}" class="form-control" placeholder="e.g. LOX High-Temp environment" required />
+                </div>
+                <div class="col-md-4">
+                    <label for="previousNdtHistory">Previous NDT History</label>
+                    <input type="text" id="previousNdtHistory" th:field="*{previousNdtHistory}" class="form-control" placeholder="e.g. Re-tested after repair" />
+                </div>
+                <div class="col-md-4">
+                    <label for="previousNdtReportNumber">Previous Report No (if applicable)</label>
+                    <input type="text" id="previousNdtReportNumber" th:field="*{previousNdtReportNumber}" class="form-control" placeholder="Previous Report Reference" />
+                </div>
+                <div class="col-md-8">
+                    <label for="remarks">Schedule Criticality & Remarks</label>
+                    <textarea id="remarks" th:field="*{remarks}" class="form-control" rows="1" placeholder="Addendum notes..."></textarea>
+                </div>
+            </div>
+
+            <!-- C. Indenter Metadata -->
+            <h5 class="text-info border-bottom border-secondary pb-2 mb-3"><i class="bi bi-person-lines-fill me-1"></i> Indenter / Client Metadata</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label for="indenterName">Indenter Full Name *</label>
+                    <input type="text" id="indenterName" th:field="*{indenterName}" class="form-control" placeholder="Indenter Name" th:value="${defaultIndenterName}" required />
+                </div>
+                <div class="col-md-3">
+                    <label for="indenterDivisionName">Indenter Division *</label>
+                    <input type="text" id="indenterDivisionName" th:field="*{indenterDivisionName}" class="form-control" placeholder="Division Name" th:value="${defaultIndenterDivision}" required />
+                </div>
+                <div class="col-md-3">
+                    <label for="contactPhoneNumber">Contact Phone Number *</label>
+                    <input type="text" id="contactPhoneNumber" th:field="*{contactPhoneNumber}" class="form-control" placeholder="Phone Number" required />
+                </div>
+                <div class="col-md-3">
+                    <label for="indenterDivisionHeadMailId">Division Head Mail (TO Routing) *</label>
+                    <input type="email" id="indenterDivisionHeadMailId" th:field="*{indenterDivisionHeadMailId}" class="form-control" placeholder="head-division@agency.gov" th:value="${defaultIndenterMail}" required />
+                </div>
+                <div class="col-md-12">
+                    <label for="locationOfItem">Physical Location of Items (Available for Testing) *</label>
+                    <input type="text" id="locationOfItem" th:field="*{locationOfItem}" class="form-control" placeholder="e.g. Acoustic Test Chamber, Bay 4" required />
+                </div>
+            </div>
+
+            <!-- D. File Attachments -->
+            <h5 class="text-info border-bottom border-secondary pb-2 mb-3"><i class="bi bi-cloud-arrow-up-fill me-1"></i> Drawing / Sketch Reference Attachments</h5>
+            <div class="mb-4">
+                <label for="files">Select Files (Supported: .jpeg, .png, .pdf, .pptx | Size limit: 10MB per file)</label>
+                <input type="file" id="files" name="files" class="form-control" multiple />
+            </div>
+
+            <!-- Action buttons -->
+            <div class="d-flex justify-content-end gap-2">
+                <a href="/dashboard" class="btn btn-secondary">Discard Changes</a>
+                <button type="submit" name="submitAction" value="save" class="btn btn-outline-info px-4">Save Draft Request</button>
+                <button type="submit" name="submitAction" value="submit" class="btn btn-primary px-4">Submit to QA Pipeline</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>

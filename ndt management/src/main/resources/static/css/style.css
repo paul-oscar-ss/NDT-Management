@@ -1,0 +1,206 @@
+/* Import Modern Typography from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-gradient-start: #0f172a; /* Slate 900 */
+    --bg-gradient-end: #020617;   /* Slate 950 */
+    --panel-bg: rgba(30, 41, 59, 0.45); /* Glassmorphism translucent slate */
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --primary-color: #38bdf8;     /* Sky blue 400 */
+    --primary-hover: #0284c7;    /* Sky blue 600 */
+    --accent-color: #f43f5e;     /* Rose 500 */
+    --text-primary: #f8fafc;     /* Slate 50 */
+    --text-secondary: #94a3b8;   /* Slate 400 */
+    --border-color: rgba(255, 255, 255, 0.1);
+    
+    /* Status Badge Colors */
+    --status-saved-bg: rgba(148, 163, 184, 0.15);
+    --status-saved-text: #cbd5e1;
+    --status-submitted-bg: rgba(56, 189, 248, 0.15);
+    --status-submitted-text: #38bdf8;
+    --status-pending-bg: rgba(234, 179, 8, 0.15);
+    --status-pending-text: #eab308;
+    --status-reverted-bg: rgba(244, 63, 94, 0.15);
+    --status-reverted-text: #f43f5e;
+    --status-approved-bg: rgba(34, 197, 94, 0.15);
+    --status-approved-text: #22c55e;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 3rem;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Panel / Card Style */
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 2rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+    box-shadow: 0 12px 40px 0 rgba(56, 189, 248, 0.15);
+}
+
+/* Navbar */
+.navbar-custom {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    letter-spacing: 0.5px;
+}
+
+/* Inputs & Form Controls styling */
+.form-control, .form-select {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    padding: 0.75rem 1rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25) !important;
+}
+
+label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Premium Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #0284c7) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--panel-border) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+    padding: 0.75rem 1.5rem !important;
+    font-weight: 600 !important;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    transform: translateY(-2px);
+}
+
+/* Custom Status Badges */
+.badge-status {
+    padding: 0.5em 0.8em;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-saved { background: var(--status-saved-bg); color: var(--status-saved-text); }
+.status-submitted { background: var(--status-submitted-bg); color: var(--status-submitted-text); }
+.status-pending { background: var(--status-pending-bg); color: var(--status-pending-text); }
+.status-in_progress { background: var(--status-submitted-bg); color: var(--status-submitted-text); }
+.status-awaiting_ndt { background: var(--status-pending-bg); color: var(--status-pending-text); }
+.status-waiting_for_ndt { background: var(--status-pending-bg); color: var(--status-pending-text); }
+.status-awaiting_verification { background: var(--status-reverted-bg); color: var(--status-reverted-text); }
+.status-awaiting_review { background: var(--status-reverted-bg); color: var(--status-reverted-text); }
+.status-awaiting_approval { background: var(--status-pending-bg); color: var(--status-pending-text); }
+.status-reverted { background: var(--status-reverted-bg); color: var(--status-reverted-text); }
+.status-approved { background: var(--status-approved-bg); color: var(--status-approved-text); }
+.status-closed { background: var(--status-approved-bg); color: var(--status-approved-text); }
+
+/* Tables styling */
+.table-custom {
+    color: var(--text-primary) !important;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.table-custom th {
+    background: rgba(15, 23, 42, 0.4) !important;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-color);
+    padding: 1rem;
+    font-weight: 600;
+}
+
+.table-custom tr {
+    background: rgba(30, 41, 59, 0.25);
+    transition: all 0.2s ease;
+}
+
+.table-custom tr:hover {
+    background: rgba(30, 41, 59, 0.5);
+    transform: scale(1.005);
+}
+
+.table-custom td {
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.table-custom tr td:first-child {
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-left: 1px solid var(--border-color);
+}
+
+.table-custom tr td:last-child {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-right: 1px solid var(--border-color);
+}
+
+/* Micro-animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Login Page Custom styles */
+.login-container {
+    max-width: 450px;
+    margin: 8% auto;
+}
+
+.title-gradient {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}

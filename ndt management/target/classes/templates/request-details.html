@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>NDT Quality Request Details</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom mb-4 py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/dashboard">
+            <i class="bi bi-shield-shaded me-2 fs-4 text-info"></i>
+            <span>NDT WORKFLOW PANEL</span>
+        </a>
+        <a href="/dashboard" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard</a>
+    </div>
+</nav>
+
+<div class="container fade-in-up">
+    <div class="glass-panel">
+        <div class="d-flex align-items-center justify-content-between mb-4 border-bottom border-secondary pb-3">
+            <div>
+                <h3 class="title-gradient mb-1">Request Detail Review</h3>
+                <p class="text-secondary mb-0">System Identifier: <strong class="text-white" th:text="${request.requestNo}">REQ-0001</strong> | Status: 
+                    <span class="badge-status" th:classappend="'status-' + ${#strings.toLowerCase(request.status)}" th:text="${request.status}">SAVED</span>
+                </p>
+            </div>
+            <div th:if="${request.status == 'CLOSED' and request.report != null}">
+                <a th:href="@{/report/download/{id}(id=${request.report.id})}" class="btn btn-outline-success">
+                    <i class="bi bi-file-earmark-word-fill me-1"></i> Download Word Report
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Col 1: Primary Parameters -->
+            <div class="col-md-6 col-12">
+                <div class="p-3 rounded bg-dark bg-opacity-40 border border-secondary border-opacity-25 h-100">
+                    <h5 class="text-info mb-3"><i class="bi bi-gear-wide-connected me-1"></i> Quality Specifications</h5>
+                    <table class="table table-borderless text-white small">
+                        <tr><td class="text-secondary w-40">Project Name:</td><td class="fw-bold" th:text="${request.projectName}">Project Name</td></tr>
+                        <tr><td class="text-secondary">Component Category:</td><td th:text="${request.componentName}">Component Name</td></tr>
+                        <tr><td class="text-secondary">Specific Item Detail:</td><td th:text="${request.specificItemDetails}">Profile</td></tr>
+                        <tr><td class="text-secondary">NDT Inspection Method:</td><td th:text="${request.ndtMethod}">Method</td></tr>
+                        <tr><td class="text-secondary">Inspection Stage:</td><td th:text="${request.stageOfInspection}">Stage</td></tr>
+                        <tr><td class="text-secondary">Item Component ID:</td><td th:text="${request.deviceIdentificationNumber}">ID</td></tr>
+                        <tr><td class="text-secondary">Batch Serial No:</td><td th:text="${request.batchNumber}">Batch</td></tr>
+                        <tr><td class="text-secondary">Drawing Reference No:</td><td th:text="${request.drawingSketchRefNumber}">DRG</td></tr>
+                        <tr><td class="text-secondary">Batch Quantity:</td><td th:text="${request.quantity}">Qty</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Col 2: Logistics & Contact -->
+            <div class="col-md-6 col-12">
+                <div class="p-3 rounded bg-dark bg-opacity-40 border border-secondary border-opacity-25 h-100">
+                    <h5 class="text-info mb-3"><i class="bi bi-telephone-inbound me-1"></i> Requesting Client Metadata</h5>
+                    <table class="table table-borderless text-white small">
+                        <tr><td class="text-secondary w-40">Indenter Name:</td><td class="fw-bold" th:text="${request.indenterName}">John Doe</td></tr>
+                        <tr><td class="text-secondary">Division Name:</td><td th:text="${request.indenterDivisionName}">Structures</td></tr>
+                        <tr><td class="text-secondary">Contact Phone:</td><td th:text="${request.contactPhoneNumber}">Phone</td></tr>
+                        <tr><td class="text-secondary">Division Head Email:</td><td th:text="${request.indenterDivisionHeadMailId}">head-div@mail.gov</td></tr>
+                        <tr><td class="text-secondary">Item Location:</td><td th:text="${request.locationOfItem}">Testing Lab 2</td></tr>
+                        <tr><td class="text-secondary">Safety & Handling:</td><td th:text="${request.safetyHandlingInstructions}">ESD safe</td></tr>
+                        <tr><td class="text-secondary">Created On:</td><td th:text="${#temporals.format(request.createdDate, 'dd-MM-yyyy HH:mm')}">Date</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Block: Description & Remarks -->
+            <div class="col-12">
+                <div class="p-3 rounded bg-dark bg-opacity-40 border border-secondary border-opacity-25">
+                    <h5 class="text-info mb-2"><i class="bi bi-chat-left-text me-1"></i> Objective & Criticality Remarks</h5>
+                    <div class="row text-white small">
+                        <div class="col-md-6 mb-3">
+                            <span class="text-secondary d-block">Test Objective Description:</span>
+                            <p class="mb-0 mt-1" th:text="${request.testObjective}">Objective Description</p>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="text-secondary d-block">Criticality Remarks:</span>
+                            <p class="mb-0 mt-1" th:text="${request.remarks}">Remarks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block: Sketch Attachments -->
+            <div class="col-12">
+                <div class="p-3 rounded bg-dark bg-opacity-40 border border-secondary border-opacity-25">
+                    <h5 class="text-info mb-3"><i class="bi bi-images me-1"></i> Uploaded Reference Drawings & Sketches</h5>
+                    <div class="row g-2">
+                        <div class="col-md-3 col-sm-6" th:each="att : ${request.attachments}">
+                            <div class="card bg-dark border-secondary p-2 d-flex flex-row align-items-center">
+                                <i class="bi bi-file-earmark-arrow-up fs-3 text-warning me-2"></i>
+                                <div class="overflow-hidden">
+                                    <span class="text-white small d-block text-truncate" th:text="${att.fileName}">drawing.png</span>
+                                    <span class="text-secondary x-small text-uppercase" th:text="${att.fileType}">image/png</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-secondary small py-2" th:if="${#lists.isEmpty(request.attachments)}">No drawing attachments uploaded.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top border-secondary border-opacity-25">
+            <a href="/dashboard" class="btn btn-secondary px-4">Close Details</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
